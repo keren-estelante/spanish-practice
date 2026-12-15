@@ -1,0 +1,31 @@
+Infinitive,English,Group,"Present (yo, tú, él, nosotros, vosotros, ellos)",Unit,Section,Page,Notes,Source,Include,Unlocked
+llamarse,to be called (me llamo…),"reflexive, -ar","me llamo, te llamas, se llama, nos llamamos, os llamáis, se llaman",0,A,8,,Book,TRUE,TRUE
+trabajar,to work,regular -ar,"trabajo, trabajas, trabaja, trabajamos, trabajáis, trabajan",1,B,14,,Book,TRUE,TRUE
+hablar,to speak,regular -ar,"hablo, hablas, habla, hablamos, habláis, hablan",1,B,14,,Book,TRUE,TRUE
+comer,to eat; to have lunch,regular -er,"como, comes, come, comemos, coméis, comen",1,B,14,,Book,TRUE,TRUE
+vivir,to live,regular -ir,"vivo, vives, vive, vivimos, vivís, viven",1,B,14,,Book,TRUE,TRUE
+ser,"to be (identity, origin, character)",fully irregular,"soy, eres, es, somos, sois, son",1,B,14,,Book,TRUE,TRUE
+tener,to have,yo-go + e→ie,"tengo, tienes, tiene, tenemos, tenéis, tienen",1,B,14,,Book,TRUE,TRUE
+estar,"to be (location, state)",fully irregular,"estoy, estás, está, estamos, estáis, están",2,B,24,,Book,TRUE,TRUE
+levantarse,to get up,"reflexive, -ar","me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan",3,A,32,,Book,TRUE,TRUE
+acostarse,to go to bed,reflexive + o→ue,"me acuesto, te acuestas, se acuesta, nos acostamos, os acostáis, se acuestan",3,A,32,,Book,TRUE,TRUE
+despertarse,to wake up,reflexive + e→ie,"me despierto, te despiertas, se despierta, nos despertamos, os despertáis, se despiertan",3,A,32,,Book,TRUE,TRUE
+vestirse,to get dressed,reflexive + e→i,"me visto, te vistes, se viste, nos vestimos, os vestís, se visten",3,A,32,,Book,TRUE,TRUE
+empezar,"to begin, to start",e→ie,"empiezo, empiezas, empieza, empezamos, empezáis, empiezan",3,A,32,,Book,TRUE,TRUE
+volver,"to come back, to return",o→ue,"vuelvo, vuelves, vuelve, volvemos, volvéis, vuelven",3,A,32,,Book,TRUE,TRUE
+ir,to go,fully irregular,"voy, vas, va, vamos, vais, van",3,A,32,,Book,TRUE,TRUE
+salir,"to go out, to leave",yo-go,"salgo, sales, sale, salimos, salís, salen",3,A,32,,Book,TRUE,TRUE
+hacer,"to do, to make",yo-go,"hago, haces, hace, hacemos, hacéis, hacen",3,A,32,hacer la compra / la cena,Book,TRUE,TRUE
+ver,"to see, to watch",special yo,"veo, ves, ve, vemos, veis, ven",3,A,32,,Book,TRUE,TRUE
+almorzar,to have a mid-morning snack / lunch,o→ue,"almuerzo, almuerzas, almuerza, almorzamos, almorzáis, almuerzan",3,C,36,Keren: not worth learning now,Teacher (notebook),FALSE,TRUE
+ponerse,to put on (clothes),reflexive + yo-go,"me pongo, te pones, se pone, nos ponemos, os ponéis, se ponen",3,A,32,,Teacher (notebook),TRUE,TRUE
+venir,to come,yo-go + e→ie,"vengo, vienes, viene, venimos, venís, vienen",3,E,40,,Book,TRUE,TRUE
+dormir,to sleep,o→ue,"duermo, duermes, duerme, dormimos, dormís, duermen",4,B,44,,Book,TRUE,TRUE
+gustar,to like (lit. to please),special: gustar-type,"me gusta(n), te gusta(n), le gusta(n), nos gusta(n), os gusta(n), les gusta(n)",5,B,54,not practised as normal forms,Book,TRUE,FALSE
+decir,"to say, to tell",yo-go + e→i,"digo, dices, dice, decimos, decís, dicen",6,B,64,,Book,TRUE,FALSE
+irse,"to leave, to go away",reflexive + fully irregular,"me voy, te vas, se va, nos vamos, os vais, se van",6,B,64,,Book,TRUE,FALSE
+pedir,"to ask for, to order",e→i,"pido, pides, pide, pedimos, pedís, piden",7,B,74,,Book,TRUE,FALSE
+jugar,"to play (games, sports)",u→ue,"juego, juegas, juega, jugamos, jugáis, juegan",7,B,74,,Book,TRUE,FALSE
+llover,to rain,o→ue,"—, —, llueve, —, —, —",8,C,86,weather verb: only llueve,Book,TRUE,FALSE
+,,,,,,,,,FALSE,
+,,,,,,,,,FALSE,

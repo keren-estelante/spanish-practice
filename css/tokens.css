@@ -1,0 +1,119 @@
+/*
+  Design tokens: every visual value in the app lives here.
+  To restyle the app, change this file only.
+*/
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/inter-latin.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('../fonts/source-serif-4-latin.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Fonts */
+  --font-title: 'Source Serif 4', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --weight-title: 600;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Type scale (px) */
+  --text-page-title: 26px;     /* page titles, session card title */
+  --text-card-title: 18px;     /* app name, card titles */
+  --text-answer: 24px;         /* correct answer in the feedback box */
+  --text-count: 22px;          /* big counts */
+  --text-prompt: 28px;         /* the question on a card */
+  --text-input: 20px;          /* answer field */
+  --text-field: 17px;          /* form fields, retype field */
+  --text-button: 16px;
+  --text-body: 15px;
+  --text-body-sm: 14px;
+  --text-label: 13px;
+  --text-hint: 12px;
+  --text-tiny: 11px;
+  --line-height: 1.45;
+  --line-height-tight: 1.2;
+
+  /* Colours: base */
+  --color-ink: #14213A;
+  --color-text-2: #4A5670;
+  --color-text-3: #5B6880;
+  --color-muted-icon: #8A96A8;
+  --color-border: #D3DBE5;
+  --color-border-strong: #C9D2DD;
+  --color-divider: #E6EBF1;
+  --color-track: #E3E8EF;          /* progress-bar tracks, empty bars */
+  --color-track-session: #D9E0E8;  /* session progress-bar track */
+  --color-placeholder-bar: #9AA6B8;
+  --color-bg: #F3F5F8;
+  --color-surface: #FFFFFF;
+  --color-accent: #1F5FBF;
+  --color-accent-hover: #174A95;
+  --color-accent-soft: #EAF0FA;
+  --color-primary: #14213A;        /* primary button background */
+  --color-on-primary: #FFFFFF;
+
+  /* Colours: the dark session card on Today */
+  --color-hero-bg: #14213A;
+  --color-hero-text: #FFFFFF;
+  --color-hero-body: #DCE3EE;
+  --color-hero-meta: #B8C4D6;
+  --color-hero-button-bg: #FFFFFF;
+  --color-hero-button-text: #14213A;
+
+  /* Colours: progress */
+  --color-known: #16704A;
+  --color-bar: #1F5FBF;
+  --opacity-bar-unfinished: 0.4;
+
+  /* Colours: verb pattern highlight (irregular forms in the forms table) */
+  --color-irregular: #8E3BA8;
+
+  /* Colours: feedback boxes (background / border / text) */
+  --fb-green-bg: #DDF2E8;  --fb-green-border: #16704A;  --fb-green-text: #11573A;
+  --fb-yellow-bg: #FFF3D6; --fb-yellow-border: #8F5A00; --fb-yellow-text: #6E4500;
+  --fb-red-bg: #FBE7E4;    --fb-red-border: #C0392B;    --fb-red-text: #9B2C20;
+  --fb-blue-bg: #EAF0FA;   --fb-blue-border: #1F5FBF;   --fb-blue-text: #174A95;
+
+  /* Colours: dark tooltip bubble (audio unavailable) */
+  --color-bubble-bg: #14213A;
+  --color-bubble-text: #FFFFFF;
+
+  /* Spacing */
+  --space-edge: 16px;     /* from the screen edge */
+  --space-cards: 12px;    /* between cards */
+  --space-xs: 4px;
+  --space-s: 8px;
+  --space-m: 12px;
+  --space-l: 16px;
+  --space-xl: 20px;
+  --space-xxl: 24px;
+
+  /* Corners */
+  --radius-large-card: 14px;
+  --radius-card: 12px;
+  --radius-button: 10px;
+  --radius-feedback: 10px;
+  --radius-field: 8px;
+  --radius-small-button: 8px;
+  --radius-pill: 999px;
+
+  /* Sizes */
+  --touch-min: 44px;
+  --button-height: 52px;
+  --field-height: 52px;
+  --answer-height: 54px;
+  --bar-height: 8px;
+  --session-bar-height: 6px;
+  --focus-ring: 2px solid var(--color-accent);
+}
