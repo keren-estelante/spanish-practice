@@ -2,7 +2,7 @@
 
 _Written 15 Dec 2026, after the design round in Claude. Owner: Keren._
 
-This is the full brief for building the app. The clickable prototype (`prototype-reference.html`, next to this file) shows every screen and contains working answer-checking and feedback logic; reuse that logic rather than reinventing it, but rebuild the app properly (see "Build notes").
+This is the full brief for building the app. The clickable prototype (`prototype-reference.html`, next to this file) shows every screen and contains working answer-checking and feedback logic; reuse that logic rather than reinventing it, but rebuild the app properly (see §2 and §10).
 
 ---
 
@@ -27,7 +27,10 @@ A small practice app for a family learning Spanish at A1 level in Valencia: Kere
 ### Source
 One Google Sheet **per course/book**, all with the same structure. MVP has one course:
 - **Español en marcha 1**, 4th ed. (SGEL), A1 — sheet "Spanish practice app — content", ID `1ypvpGhqPn-FuWTZjeLhaXe0DuWsLFfAt9QhlzhGUTK8`.
-- Keren will publish it to the web as CSV (File → Share → Publish to web); the app reads the **Nouns** and **Verbs** tabs as CSV. _Published CSV URLs: to be added._
+- Published to the web as CSV; the app reads the **Nouns** and **Verbs** tabs:
+  - Nouns: `https://docs.google.com/spreadsheets/d/e/2PACX-1vQXDtGACpEhREVDiZ_rtQdj66E7_kGsRbaITEaLQmy0PblcanUCOfc5KBzAv8XmQaQXK4qZ5ANLWNeV/pub?gid=1&single=true&output=csv` (checked: header row + 328 rows, plus empty rows at the end, which the app should skip).
+  - Verbs: `https://docs.google.com/spreadsheets/d/e/2PACX-1vQXDtGACpEhREVDiZ_rtQdj66E7_kGsRbaITEaLQmy0PblcanUCOfc5KBzAv8XmQaQXK4qZ5ANLWNeV/pub?gid=2&single=true&output=csv` (checked: header row + 77 verbs, plus empty rows at the end).
+  - The CSV address redirects to googleusercontent.com; fetch with redirects followed.
 - The daughter will later get her own sheet (different book, same structure); the course dropdown then lists both.
 
 ### Tabs and columns
@@ -67,7 +70,7 @@ Everything fits on one screen without scrolling; cards fill the height (the "Las
    - Beside it, small: "10 cards · 4 min" (wraps below the title on narrow screens rather than splitting the title).
    - Body: "8 things you learned are starting to fade. A quick review now makes them stick for weeks. Plus 2 new." (numbers come from the day's actual session.)
    - Button: **"Start today's cards"**.
-   - _Open item: the state after today's session is done. Agreed so far: keep the same title; never say "Done for today"; the button invites a bit more (e.g. "Practise a bit more") and stays the primary button. Final wording to be decided by Keren._
+   - **After today's cards are done:** same title; the "10 cards · 4 min" line is hidden; body: "Today's cards are done. A little extra still helps."; button: **"Practise a bit more"** (still the primary button, same size). Never say "Done for today".
 3. **Last 7 days**: rolling window ending today; one bar per day = cards answered; solid = daily session finished, lighter = practised but not finished; today shown dashed if nothing yet. Right side: "Practised N of the last 7 days". No streaks.
 4. **What you know**: subtitle "Out of everything up to p. {N}. The total grows as your class moves on."
    - **Verb forms**: big number "62 of 156" + progress bar + "Known means you got it right in a mixed round, and still got it right when it came back about a week later."
@@ -222,5 +225,4 @@ All visual values live in **one style file** (CSS custom properties / tokens), s
 Verbs reference tab; Progress screen; "Recently learned" cards; export/import backup; verb meanings; "Welcome back" state after a break; sentences with blanks; listening/dictation; useful phrases; class log (photo or text after each class); more tenses; sync between devices; natural pre-recorded audio.
 
 ## 12. Open items
-- Published CSV URLs for the Nouns and Verbs tabs.
-- Wording of the session card after today's cards are done.
+None at handoff.
