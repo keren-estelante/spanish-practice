@@ -1,0 +1,10 @@
+{
+  "name": "spanish-practice",
+  "private": true,
+  "type": "module",
+  "description": "Installable web app for daily Spanish practice. No build step: the files are served as they are.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "serve": "python3 -m http.server 8080"
+  }
+}

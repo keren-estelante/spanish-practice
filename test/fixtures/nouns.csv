@@ -1,0 +1,33 @@
+Word with article,Word,Article,Gender,English,Unit,Section,Page,Category,Notes,Source,Include,Unlocked
+el abogado,abogado,el,m,lawyer (m),1,B,14,profession,,Book,TRUE,TRUE
+la abogada,abogada,la,f,lawyer (f),1,B,14,profession,,Book,TRUE,TRUE
+el/la ciclista,ciclista,el/la,m/f,cyclist,1,B,14,profession,same form for both,Book,TRUE,TRUE
+la mujer,mujer,la,f,woman; wife,2,A,22,people & family,,Book,TRUE,TRUE
+el niño,niño,el,m,"boy, child",2,A,22,people & family,,Book,TRUE,TRUE
+la niña,niña,la,f,girl,2,A,22,people & family,,Book,TRUE,TRUE
+el chico,chico,el,m,"boy, young man",2,A,22,people & family,,Book,TRUE,TRUE
+la chica,chica,la,f,"girl, young woman",2,A,22,people & family,,Book,TRUE,TRUE
+el marido,marido,el,m,husband,2,A,22,people & family,,Book,TRUE,TRUE
+el esposo,esposo,el,m,"husband, spouse",2,A,22,people & family,,Book,TRUE,TRUE
+la esposa,esposa,la,f,"wife, spouse",2,A,22,people & family,,Book,TRUE,TRUE
+el tío,tío,el,m,uncle,2,A,22,people & family,,Book,TRUE,TRUE
+el mapa,mapa,el,m,map,2,B,24,classroom,masculine although it ends in -a,Book,TRUE,TRUE
+la mesa,mesa,la,f,table,2,B,24,classroom,,Book,TRUE,TRUE
+las gafas,gafas,las,f pl,glasses,2,B,24,everyday things,plural only,Book,TRUE,TRUE
+el paraguas,paraguas,el,m,umbrella,2,B,24,everyday things,same form in the plural,Book,TRUE,TRUE
+el lunes,lunes,el,m,Monday,3,B,34,days of the week,same form in the plural,Book,TRUE,TRUE
+el té,té,el,m,tea,3,C,36,breakfast,,Book,TRUE,TRUE
+el café,café,el,m,coffee,3,C,36,breakfast,,Book,TRUE,TRUE
+el piso,piso,el,m,flat; floor (storey),4,A,42,home,,Book,TRUE,TRUE
+la cocina,cocina,la,f,kitchen,4,A,42,home,,Book,TRUE,TRUE
+el salón,salón,el,m,living room,4,A,42,home,,Book,TRUE,TRUE
+el dormitorio,dormitorio,el,m,bedroom,4,A,42,home,,Book,TRUE,TRUE
+la habitación,habitación,la,f,room; bedroom,4,A,42,home,,Book,TRUE,TRUE
+la planta,planta,la,f,floor (storey); plant,4,A,42,home,,Book,TRUE,TRUE
+el frigorífico,frigorífico,el,m,fridge,4,B,44,furniture & appliances,,Book,TRUE,TRUE
+la nevera,nevera,la,f,fridge,4,B,44,furniture & appliances,,Book,TRUE,TRUE
+el sofá,sofá,el,m,sofa,4,B,44,furniture & appliances,masculine although it ends in -a,Book,TRUE,TRUE
+el agua,agua,el,f,water,5,E,60,food & drink,"feminine, but takes el in the singular (las aguas)",Book,TRUE,FALSE
+la mano,mano,la,f,hand,10,A,102,body & health,feminine although it ends in -o,Book,TRUE,FALSE
+,,,,,,,,,,,FALSE,
+,,,,,,,,,,,FALSE,
