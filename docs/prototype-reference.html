@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spanish practice — v1 prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap">
+<style>
+body{margin:0}
+h1,.t{font-family:'Source Serif 4',Georgia,serif;font-optical-sizing:auto;letter-spacing:0}
+a{color:#1F5FBF}a:hover{color:#174A95}
+button{font:inherit;color:inherit}
+input:focus{outline:2px solid #1F5FBF;outline-offset:1px}
+button:focus-visible{outline:2px solid #1F5FBF;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F3F5F8; color: #14213A; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.45; overflow: hidden; position: relative">
+
+<sc-if value="{{ inSession }}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 10px; background: #F3F5F8">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<button type="button" onClick="{{ closeRun }}" aria-label="Close session" style="width: 44px; height: 44px; border: 1px solid #D3DBE5; border-radius: 8px; background: #FFFFFF; cursor: pointer; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14213A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<span style="font-size: 13px; font-weight: 600; color: #5B6880; text-align: center; flex: 1">{{ runLabel }}</span>
+<span style="font-size: 13px; color: #5B6880; min-width: 44px; text-align: right">{{ counter }}</span>
+</div>
+<div style="height: 6px; border-radius: 99px; background: #D9E0E8; overflow: hidden"><div style="{{ pbarStyle }}"></div></div>
+</div>
+</sc-if>
+
+<div style="flex: 1 1 auto; overflow-y: auto; padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 16px">
+
+<!-- TODAY -->
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1 0 auto; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span class="t" style="font-size: 18px; font-weight: 600">{{ name }}'s Spanish · A1</span>
+<button type="button" onClick="{{ openMe }}" aria-label="Change your name, course or page" style="min-height: 36px; font-size: 13px; font-weight: 500; padding: 0 12px; border: 1px solid #C9D2DD; border-radius: 99px; background: #FFFFFF; color: #1F5FBF; cursor: pointer">Up to p. {{ page }} ›</button>
+</div>
+<div style="background: #14213A; color: #FFFFFF; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 10px; row-gap: 2px">
+<span class="t" lang="es" style="font-size: 26px; font-weight: 600; line-height: 1.15; white-space: nowrap">Un poco cada día</span>
+<span style="font-size: 13px; font-weight: 500; color: #B8C4D6; white-space: nowrap">10 cards · 4 min</span>
+</div>
+<span style="font-size: 14px; color: #DCE3EE">8 things you learned are starting to fade. A quick review now makes them stick for weeks. Plus 2 new.</span>
+<button type="button" onClick="{{ startMix }}" style="margin-top: 4px; height: 48px; border: 0; border-radius: 10px; background: #FFFFFF; color: #14213A; font-size: 16px; font-weight: 600; cursor: pointer">Start today's cards</button>
+</div>
+<div style="flex: 1 0 auto; background: #FFFFFF; border: 1px solid #D3DBE5; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+<span class="t" style="font-size: 18px; font-weight: 600">Last 7 days</span>
+<span style="font-size: 12.5px; color: #4A5670">{{ weekLine }}</span>
+</div>
+<div style="flex: 1 1 0; min-height: 76px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: stretch">
+<sc-for list="{{ week }}" as="d" hint-placeholder-count="7">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; min-height: 0">
+<div style="flex: 1 1 0; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px">
+<span style="font-size: 11px; color: #4A5670">{{ d.n }}</span>
+<div style="{{ d.barStyle }}"></div>
+</div>
+<span style="{{ d.labelStyle }}">{{ d.label }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D3DBE5; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 1px">
+<span class="t" style="font-size: 18px; font-weight: 600">What you know</span>
+<span style="font-size: 12px; color: #5B6880">Out of everything up to p. {{ page }}. The total grows as your class moves on.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+<span style="font-size: 14px; font-weight: 600">Verb forms</span>
+<span style="font-size: 13px; color: #4A5670"><b class="t" style="font-size: 22px; font-weight: 600; color: #14213A">{{ knownNum }}</b> of {{ knownTotal }}</span>
+</div>
+<div style="height: 8px; border-radius: 99px; background: #E3E8EF; overflow: hidden"><div style="height: 100%; width: 40%; background: #16704A; border-radius: 99px"></div></div>
+<span style="font-size: 12px; color: #5B6880">Known means you got it right in a mixed round, and still got it right when it came back about a week later.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+<span style="font-size: 14px; font-weight: 600">Words</span>
+<span style="font-size: 13px; color: #4A5670"><b class="t" style="font-size: 22px; font-weight: 600; color: #14213A">{{ wordsNum }}</b> of {{ wordsTotal }}</span>
+</div>
+<div style="height: 8px; border-radius: 99px; background: #E3E8EF; overflow: hidden"><div style="height: 100%; width: 25%; background: #16704A; border-radius: 99px"></div></div>
+<span style="font-size: 12px; color: #5B6880">Known means you typed it in Spanish with the right el or la, and still could when it came back a week later.</span>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ME: name, course, page (stored on this phone) -->
+<sc-if value="{{ isMe }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 4px 6px 0">
+<button type="button" onClick="{{ cancelMe }}" style="align-self: flex-start; height: 44px; margin-left: -8px; padding: 0 12px 0 4px; border: 0; background: transparent; color: #1F5FBF; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</button>
+<h1 style="margin: 0; font-size: 26px; font-weight: 600">You and your course</h1>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Your name
+<input type="text" value="{{ draftName }}" onChange="{{ onName }}" autocomplete="off" style="height: 52px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #C9D2DD; border-radius: 8px; font: inherit; font-weight: 500; font-size: 17px; color: #14213A">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Course
+<select disabled="{{ true }}" style="appearance: none; -webkit-appearance: none; height: 52px; box-sizing: border-box; width: 100%; padding: 0 44px 0 14px; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2718%27 height=%2718%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%239AA6B8%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: right 16px center; border: 1px solid #D3DBE5; border-radius: 8px; background-color: #FFFFFF; font: inherit; font-weight: 500; font-size: 17px; color: #14213A; opacity: 1">
+<option>Español en marcha 1</option>
+</select>
+</label>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; font-weight: 600">We've covered up to page</span>
+<div style="display: flex; gap: 10px; align-items: center">
+<button type="button" onClick="{{ pageDown }}" aria-label="One page back" style="width: 52px; height: 52px; flex: none; border: 1px solid #C9D2DD; border-radius: 8px; background: #FFFFFF; font-size: 22px; cursor: pointer">−</button>
+<input type="number" inputmode="numeric" value="{{ draftPage }}" onChange="{{ onPage }}" aria-label="Page" style="flex: 1; min-width: 0; width: 100%; height: 52px; box-sizing: border-box; text-align: center; border: 1px solid #C9D2DD; border-radius: 8px; font: inherit; font-weight: 500; font-size: 17px; color: #14213A">
+<button type="button" onClick="{{ pageUp }}" aria-label="One page forward" style="width: 52px; height: 52px; flex: none; border: 1px solid #C9D2DD; border-radius: 8px; background: #FFFFFF; font-size: 22px; cursor: pointer">+</button>
+</div>
+</div>
+<button type="button" onClick="{{ saveMe }}" style="margin-top: 4px; height: 52px; border: 0; border-radius: 10px; background: #14213A; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">Save</button>
+</div>
+</sc-if>
+
+<!-- SESSION CARD -->
+<sc-if value="{{ isSession }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #D3DBE5; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: #5B6880">{{ cardKind }}</span>
+<span style="{{ chipStyle }}">{{ chipLabel }}</span>
+</div>
+<sc-if value="{{ isVerbCard }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; font-size: 28px; line-height: 1.2">
+<span style="font-weight: 600">{{ who }}</span>
+<span style="color: #5B6880">+</span>
+<span style="font-weight: 600">{{ inf }}</span>
+</div>
+<span style="font-size: 14px; color: #5B6880">{{ meaning }}</span>
+</sc-if>
+<sc-if value="{{ isNounProd }}" hint-placeholder-val="{{ false }}">
+<span class="t" style="font-size: 30px; font-weight: 600; line-height: 1.2">{{ nounEnPrompt }}</span>
+<span style="font-size: 14px; color: #5B6880">{{ nounHint }}</span>
+</sc-if>
+<sc-if value="{{ isNounRec }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="font-size: 28px; font-weight: 600; line-height: 1.2">{{ want }}</span>
+<span data-audio="1" style="flex: none; display: inline-flex"><button type="button" onClick="{{ onSoundA }}" aria-label="{{ soundLabel }}" aria-expanded="{{ tipOpenA }}" style="width: 44px; height: 44px; flex: none; border: 1px solid {{ soundBorder }}; border-radius: 99px; background: #FFFFFF; cursor: pointer; display: grid; place-items: center"><sc-if value="{{ audioOk }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path></svg></sc-if><sc-if value="{{ audioOff }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A96A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16 9.5l5 5M21 9.5l-5 5"></path></svg></sc-if></button></span>
+</div>
+<sc-if value="{{ showTipA }}" hint-placeholder-val="{{ false }}">
+<div role="status" data-audio="1" style="align-self: stretch; padding: 10px 12px; border-radius: 8px; background: #14213A; color: #FFFFFF; font-size: 13.5px; line-height: 1.4">{{ audioMsg }}</div>
+</sc-if>
+<span style="font-size: 14px; color: #5B6880">What does it mean? Think of the answer, then check.</span>
+</sc-if>
+</div>
+
+<sc-if value="{{ recAsk }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ reveal }}" aria-keyshortcuts="Enter" style="min-height: 52px; border: 0; border-radius: 10px; background: #14213A; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px">Show the meaning<sc-if value="{{ hasKeyboard }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 500; opacity: .75">Enter</span></sc-if></button>
+</sc-if>
+<sc-if value="{{ recReveal }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="background: #FFFFFF; border: 1px solid #D3DBE5; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 22px; font-weight: 600">{{ nounEn }}</span>
+<span style="font-size: 13px; color: #4A5670">{{ nounNote }}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button type="button" onClick="{{ knewIt }}" style="height: 52px; border: 0; border-radius: 10px; background: #14213A; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">I knew it</button>
+<button type="button" onClick="{{ didntKnow }}" style="height: 52px; border: 1px solid #C9D2DD; border-radius: 10px; background: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">I didn't</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTyping }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="ans" class="sr">Your answer</label>
+<input id="ans" type="text" value="{{ answer }}" onChange="{{ onType }}" onKeyDown="{{ onKey }}" readOnly="{{ locked }}" autoFocus="{{ true }}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{{ placeholder }}" style="height: 54px; box-sizing: border-box; width: 100%; padding: 0 16px; border: 1px solid #C9D2DD; border-radius: 10px; background: #FFFFFF; font-size: 20px; color: #14213A">
+<sc-if value="{{ askingTyped }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ keys }}" as="k" hint-placeholder-count="6">
+<button type="button" onMouseDown="{{ k.hold }}" onClick="{{ k.add }}" aria-label="Insert {{ k.c }}" style="height: 44px; border: 1px solid #D3DBE5; border-radius: 8px; background: #FFFFFF; font-size: 17px; cursor: pointer">{{ k.c }}</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ askingTyped }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button type="button" onClick="{{ sure }}" aria-keyshortcuts="Enter" style="min-height: 52px; border: 0; border-radius: 10px; background: #14213A; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px">Sure<sc-if value="{{ hasKeyboard }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 500; opacity: .75">Enter</span></sc-if></button>
+<button type="button" onClick="{{ unsure }}" aria-keyshortcuts="Shift+Enter" style="min-height: 52px; border: 1px solid #C9D2DD; border-radius: 10px; background: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px">Not sure<sc-if value="{{ hasKeyboard }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 500; color: #5B6880">Shift + Enter</span></sc-if></button>
+</div>
+<button type="button" onClick="{{ idk }}" style="height: 44px; border: 0; background: transparent; color: #4A5670; font-size: 14px; text-decoration: underline; cursor: pointer">I don't know</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ answered }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="{{ fbStyle }}">
+<span style="{{ fbHeadStyle }}">{{ fbHead }}</span>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<span class="t" style="font-size: 24px; font-weight: 600; line-height: 1.2; color: #14213A">{{ want }}</span>
+<span data-audio="1" style="flex: none; display: inline-flex"><button type="button" onClick="{{ onSoundB }}" aria-label="{{ soundLabel }}" aria-expanded="{{ tipOpenB }}" style="width: 40px; height: 40px; flex: none; border: 1px solid {{ soundBorder }}; border-radius: 99px; background: #FFFFFF; cursor: pointer; display: grid; place-items: center"><sc-if value="{{ audioOk }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path></svg></sc-if><sc-if value="{{ audioOff }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A96A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16 9.5l5 5M21 9.5l-5 5"></path></svg></sc-if></button></span>
+</div>
+<sc-if value="{{ showTipB }}" hint-placeholder-val="{{ false }}">
+<div role="status" data-audio="1" style="align-self: stretch; padding: 10px 12px; border-radius: 8px; background: #14213A; color: #FFFFFF; font-size: 13.5px; line-height: 1.4">{{ audioMsg }}</div>
+</sc-if>
+<sc-if value="{{ fbHasBody }}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 14.5px; color: #14213A">{{ fbBody }}</span>
+<sc-if value="{{ fbHasBody2 }}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 14.5px; color: #14213A">{{ fbBody2 }}</span>
+</sc-if>
+</sc-if>
+<span style="margin-top: 8px; font-size: 13px; color: #5B6880">{{ countNote }}</span>
+</div>
+<sc-if value="{{ isVerbCard }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ toggleAll }}" aria-expanded="{{ allExpanded }}" style="align-self: flex-start; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #1F5FBF; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{ allLabel }}</button>
+<sc-if value="{{ showAll }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #D3DBE5; border-radius: 10px; overflow: hidden">
+<sc-for list="{{ allRows }}" as="r" hint-placeholder-count="6">
+<div style="{{ r.rowStyle }}">
+<span style="font-size: 13px; color: #5B6880; width: 84px; flex: none">{{ r.person }}</span>
+<span style="{{ r.formStyle }}">{{ r.form }}</span>
+</div>
+</sc-for>
+<p style="margin: 0; padding: 10px 14px; font-size: 12.5px; color: #4A5670">Violet forms break the regular pattern. The highlighted row is the one you were asked.</p>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{ showFix }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px; border: 1px solid #D3DBE5; background: #FFFFFF; border-radius: 10px; padding: 14px">
+<sc-if value="{{ fixSure }}" hint-placeholder-val="{{ true }}">
+<b style="font-size: 14.5px">You were sure, but it's different.</b>
+<span style="font-size: 13.5px; color: #4A5670">A correction sticks best when you type it right away:</span>
+</sc-if>
+<sc-if value="{{ fixGentle }}" hint-placeholder-val="{{ false }}">
+<b style="font-size: 14.5px">Type it once to start learning it:</b>
+</sc-if>
+<sc-if value="{{ fixAlmost }}" hint-placeholder-val="{{ false }}">
+<b style="font-size: 14.5px">Type it once the right way:</b>
+</sc-if>
+<label for="fix" class="sr">Correct form</label>
+<div style="position: relative">
+<input id="fix" type="text" value="{{ fix }}" onChange="{{ onFix }}" onKeyDown="{{ onKey }}" readOnly="{{ fixed }}" autocomplete="off" autocapitalize="off" spellcheck="false" style="height: 48px; box-sizing: border-box; width: 100%; padding: 0 44px 0 14px; border: 1px solid #C9D2DD; border-radius: 8px; font-size: 18px; color: #14213A">
+<sc-if value="{{ fixed }}" hint-placeholder-val="{{ false }}"><span aria-label="Correct" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; pointer-events: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A5670" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></sc-if>
+</div>
+<sc-if value="{{ fixTyping }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ keys }}" as="k" hint-placeholder-count="6">
+<button type="button" onMouseDown="{{ k.hold }}" onClick="{{ k.add }}" aria-label="Insert {{ k.c }}" style="height: 44px; border: 1px solid #D3DBE5; border-radius: 8px; background: #FFFFFF; font-size: 17px; cursor: pointer">{{ k.c }}</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<button type="button" onClick="{{ next }}" disabled="{{ blocked }}" style="height: 52px; border: 0; border-radius: 10px; background: #14213A; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">Next</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- DONE -->
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px">
+<span style="font-size: 13px; font-weight: 600; color: #5B6880">{{ runLabel }}</span>
+<h1 style="margin: 0; font-size: 34px; font-weight: 600">¡Hecho!</h1>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #D3DBE5; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 2px">
+<span class="t" style="font-size: 26px; font-weight: 600">{{ rightLine }}</span>
+<span style="font-size: 13px; color: #5B6880">right</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D3DBE5; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 26px; font-weight: 600">{{ wrongLine }}</span>
+<span style="font-size: 13px; color: #5B6880">to come back sooner</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 14.5px; color: #4A5670">{{ doneNote }}</p>
+<button type="button" onClick="{{ goHome }}" style="height: 52px; border: 0; border-radius: 10px; background: #14213A; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">Back to Today</button>
+<button type="button" onClick="{{ startMix }}" style="height: 48px; border: 1px solid #C9D2DD; border-radius: 10px; background: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer">Another mixed round</button>
+</div>
+</sc-if>
+
+<!-- PRACTICE -->
+<sc-if value="{{ isPractice }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-size: 26px; font-weight: 600">Practice</h1>
+<div role="tablist" aria-label="Practice areas" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: #E3E8EF; border-radius: 8px">
+<button type="button" role="tab" aria-selected="{{ verbTabSel }}" onClick="{{ toVerbTab }}" style="{{ verbTabStyle }}">Verb forms</button>
+<button type="button" role="tab" aria-selected="{{ wordTabSel }}" onClick="{{ toWordTab }}" style="{{ wordTabStyle }}">Words</button>
+</div>
+<p style="margin: 0; font-size: 13.5px; color: #4A5670">{{ pickIntro }}</p>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<span style="font-size: 13px; color: #5B6880">{{ pickCount }}</span>
+<button type="button" onClick="{{ onAllBtn }}" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #1F5FBF; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{ allBtnLabel }}</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ pickRows }}" as="g" hint-placeholder-count="10">
+<button type="button" onClick="{{ g.toggle }}" aria-pressed="{{ g.pressed }}" style="{{ g.rowStyle }}">
+<span style="{{ g.boxStyle }}" aria-hidden="true">{{ g.check }}</span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; text-align: left">
+<b style="font-size: 15px">{{ g.name }}</b>
+<span style="font-size: 12.5px; color: #5B6880; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ g.examples }}</span>
+</span>
+<span style="font-size: 12px; color: #5B6880; flex: none">{{ g.count }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<!-- VERBS LIST -->
+<sc-if value="{{ isVerbs }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-size: 28px; font-weight: 600">Verbs</h1>
+<p style="margin: 0; font-size: 13.5px; color: #4A5670">Everything unlocked up to Unit 3, by group. Tap a verb for its table.</p>
+<sc-for list="{{ verbSections }}" as="s" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #4A5670"><span style="{{ s.dotStyle }}"></span>{{ s.name }}</span>
+<div style="background: #FFFFFF; border: 1px solid #D3DBE5; border-radius: 10px; overflow: hidden">
+<sc-for list="{{ s.verbs }}" as="v" hint-placeholder-count="3">
+<button type="button" onClick="{{ v.open }}" style="width: 100%; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 8px 14px; border: 0; border-bottom: 1px solid #E6EBF1; background: #FFFFFF; cursor: pointer; text-align: left">
+<span style="font-size: 15px; font-weight: 600; width: 112px; flex: none">{{ v.inf }}</span>
+<span style="font-size: 13.5px; color: #5B6880; flex: 1; min-width: 0">{{ v.en }}</span>
+<span style="font-size: 11.5px; color: #4A5670; flex: none">{{ v.unit }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- VERB DETAIL -->
+<sc-if value="{{ isVerb }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<button type="button" onClick="{{ backVerbs }}" style="align-self: flex-start; height: 44px; padding: 0 14px 0 8px; border: 0; background: transparent; color: #1F5FBF; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Verbs</button>
+<div style="display: flex; align-items: center; gap: 10px">
+<h1 style="margin: 0; font-size: 30px; font-weight: 600">{{ dInf }}</h1>
+<button type="button" onClick="{{ playAll }}" aria-label="Play all forms" style="width: 44px; height: 44px; border: 1px solid #C9D2DD; border-radius: 99px; background: #FFFFFF; cursor: pointer; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path></svg></button>
+</div>
+<span style="font-size: 15px; color: #4A5670">{{ dEn }}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+<span style="{{ dChipStyle }}">{{ dChip }}</span>
+<span style="font-size: 12px; color: #4A5670">{{ dUnit }}</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D3DBE5; border-radius: 12px; overflow: hidden">
+<sc-for list="{{ dRows }}" as="r" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 14px; border-bottom: 1px solid #E6EBF1">
+<span style="font-size: 13px; color: #5B6880; width: 78px; flex: none">{{ r.person }}</span>
+<span style="{{ r.formStyle }}">{{ r.form }}</span>
+<span style="{{ r.statusStyle }}">{{ r.status }}</span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; color: #4A5670">{{ dNote }}</p>
+<button type="button" onClick="{{ drillThis }}" style="height: 48px; border: 1px solid #14213A; border-radius: 8px; background: #FFFFFF; font-weight: 600; cursor: pointer">{{ drillThisLabel }}</button>
+</div>
+</sc-if>
+
+<!-- PROGRESS -->
+<sc-if value="{{ isProgress }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 28px; font-weight: 600">Progress</h1>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #D3DBE5; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 26px; font-weight: 600">{{ knownLine }}</span>
+<span style="font-size: 13px; color: #5B6880">known (right in a mix)</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D3DBE5; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 26px; font-weight: 600">{{ groupOnlyLine }}</span>
+<span style="font-size: 13px; color: #5B6880">learned in group only</span>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D3DBE5; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 600; color: #5B6880">By group</span>
+<sc-for list="{{ progRows }}" as="p" hint-placeholder-count="10">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; font-size: 13.5px"><span>{{ p.name }}</span><span style="font-size: 12px; color: #5B6880">{{ p.nums }}</span></div>
+<div style="height: 8px; border-radius: 99px; background: #E3E8EF; overflow: hidden; display: flex"><div style="{{ p.knownStyle }}"></div><div style="{{ p.groupStyle }}"></div></div>
+</div>
+</sc-for>
+<span style="font-size: 12.5px; color: #4A5670">Solid: known. Light: learned in its group, not yet right in a mix.</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D3DBE5; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 600; color: #5B6880">Reviews this week</span>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; align-items: end; height: 110px">
+<sc-for list="{{ forecast }}" as="f" hint-placeholder-count="7">
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%">
+<span style="font-size: 11.5px">{{ f.n }}</span>
+<div style="{{ f.barStyle }}"></div>
+<span style="font-size: 11.5px; color: #4A5670">{{ f.d }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D3DBE5; border-radius: 12px; padding: 6px 16px; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-bottom: 1px solid #E6EBF1; gap: 10px"><span>Course</span><span style="font-size: 13.5px; color: #4A5670; text-align: right">Español en marcha 1 · up to p. 39</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-bottom: 1px solid #E6EBF1; gap: 10px"><span>New forms a day</span><span style="font-size: 13.5px; color: #4A5670">6</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-bottom: 1px solid #E6EBF1; gap: 10px"><span>Read answers aloud</span><span style="font-size: 13.5px; color: #4A5670">On</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px 0">
+<button type="button" style="height: 44px; border: 1px solid #C9D2DD; border-radius: 8px; background: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">Export progress</button>
+<button type="button" style="height: 44px; border: 1px solid #C9D2DD; border-radius: 8px; background: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">Import progress</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{ practiceBar }}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; display: flex; padding: 12px 16px; background: #F3F5F8; border-top: 1px solid #D3DBE5">
+<button type="button" onClick="{{ startGroup }}" disabled="{{ noSel }}" style="flex: 1; height: 50px; border: 0; border-radius: 10px; background: #14213A; color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer">{{ drillLabel }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Main" style="flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 6px 16px 12px; background: #FFFFFF; border-top: 1px solid #D3DBE5">
+<button type="button" onClick="{{ tabToday }}" aria-current="{{ curToday }}" style="{{ navToday }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>Today</span></button>
+<button type="button" onClick="{{ tabPractice }}" aria-current="{{ curPractice }}" style="{{ navPractice }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg><span>Practice</span></button>
+</nav>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PS = ['yo','tú','él / ella','nosotros','vosotros','ellos / ellas'];
+const RP = ['me','te','se','nos','os','se'];
+const END = { ar:['o','as','a','amos','áis','an'], er:['o','es','e','emos','éis','en'], ir:['o','es','e','imos','ís','en'] };
+const VIOLET = '#8E3BA8';
+const GROUPS = [
+  { id:'ar',   name:'Regular -ar',     color:'#B04A06' },
+  { id:'er',   name:'Regular -er',     color:'#1F5FBF' },
+  { id:'ir',   name:'Regular -ir',     color:'#16704A' },
+  { id:'eie',  name:'e → ie',          color:VIOLET, desc:'the stem e becomes ie, except nosotros and vosotros' },
+  { id:'oue',  name:'o → ue',          color:VIOLET, desc:'the stem o becomes ue, except nosotros and vosotros' },
+  { id:'ei',   name:'e → i',           color:VIOLET, desc:'the stem e becomes i, except nosotros and vosotros' },
+  { id:'go',   name:'Yo-go',           color:VIOLET, desc:'the yo form ends in -go' },
+  { id:'yo',   name:'Other special yo', color:VIOLET, desc:'only the yo form is special' },
+  { id:'irr',  name:'Fully irregular', color:VIOLET, desc:'learn every form by heart' },
+  { id:'refl', name:'Reflexive',       color:'#0E6B73', desc:'the pronoun (me, te, se…) goes before the verb' }
+];
+const G = Object.fromEntries(GROUPS.map(g => [g.id, g]));
+const C = s => s.split(',').map(x => x.trim());
+const L = s => s.split(' ');
+// [infinitive, meaning, unit, groups, explicit forms]
+const RAW = [
+  ['trabajar','to work',1,['ar']], ['hablar','to speak',1,['ar']], ['comer','to eat',1,['er']],
+  ['vivir','to live',1,['ir']], ['escribir','to write',1,['ir']],
+  ['ser','to be (who / what)',1,['irr'],L('soy eres es somos sois son')],
+  ['tener','to have',1,['go','eie'],L('tengo tienes tiene tenemos tenéis tienen')],
+  ['estar','to be (where / how)',2,['irr'],L('estoy estás está estamos estáis están')],
+  ['estudiar','to study',3,['ar']], ['desayunar','to have breakfast',3,['ar']], ['cenar','to have dinner',3,['ar']],
+  ['empezar','to begin',3,['eie'],L('empiezo empiezas empieza empezamos empezáis empiezan')],
+  ['volver','to come back',3,['oue'],L('vuelvo vuelves vuelve volvemos volvéis vuelven')],
+  ['ir','to go',3,['irr'],L('voy vas va vamos vais van')],
+  ['salir','to go out, to leave',3,['go'],L('salgo sales sale salimos salís salen')],
+  ['hacer','to do, to make',3,['go'],L('hago haces hace hacemos hacéis hacen')],
+  ['ver','to see, to watch',3,['yo'],L('veo ves ve vemos veis ven')],
+  ['levantarse','to get up',3,['refl']], ['ducharse','to have a shower',3,['refl']],
+  ['lavarse','to wash (yourself)',3,['refl']], ['afeitarse','to shave',3,['refl']],
+  ['acostarse','to go to bed',3,['refl','oue'],C('me acuesto, te acuestas, se acuesta, nos acostamos, os acostáis, se acuestan')],
+  ['despertarse','to wake up',3,['refl','eie'],C('me despierto, te despiertas, se despierta, nos despertamos, os despertáis, se despiertan')],
+  ['sentarse','to sit down',3,['refl','eie'],C('me siento, te sientas, se sienta, nos sentamos, os sentáis, se sientan')],
+  ['vestirse','to get dressed',3,['refl','ei'],C('me visto, te vistes, se viste, nos vestimos, os vestís, se visten')],
+  ['ponerse','to put on (clothes)',3,['refl','go'],C('me pongo, te pones, se pone, nos ponemos, os ponéis, se ponen')]
+];
+const plain = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+const VERBS = RAW.map(([inf, en, unit, groups, forms]) => {
+  const refl = groups.includes('refl'), base = refl ? inf.slice(0, -2) : inf;
+  const g = plain(base.slice(-2)), stem = base.slice(0, -2);
+  const reg = END[g].map((e, i) => (refl ? RP[i] + ' ' : '') + stem + e);
+  const f = forms || reg;
+  return { inf, en, unit, groups, refl, g, stem, reg, forms: f, irregular: f.some((x, i) => x !== reg[i]) };
+});
+const V = Object.fromEntries(VERBS.map(v => [v.inf, v]));
+const TOTAL = VERBS.length * 6;
+const inGroup = (v, id) => ['ar','er','ir'].includes(id) ? (v.groups.length === 1 && v.groups[0] === id) : v.groups.includes(id);
+const mainGroup = v => G[v.groups.find(x => x !== 'refl') || v.groups[0]];
+const chipText = v => {
+  if (v.refl && v.groups.length === 1) return 'Reflexive · -' + v.g;
+  return v.groups.map(x => G[x].name).join(' + ');
+};
+const chipCss = v => { const c = mainGroup(v).color; return `font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; border: 1px solid ${c}; color: ${c}; white-space: nowrap`; };
+// explains only the rules that apply to THIS person
+const ruleFor = (v, p) => {
+  const who = PS[p].split(' ')[0], t = v.groups, parts = [];
+  const sc = t.find(x => ['eie','oue','ei'].includes(x));
+  if (t.includes('irr')) parts.push('fully irregular, so this form is learned by heart');
+  else if (p === 0 && t.includes('go')) parts.push('yo-go: the yo form ends in -go' + (sc ? ', with no stem change' : ''));
+  else if (p === 0 && t.includes('yo')) parts.push('only the yo form is special');
+  else {
+    if (sc) parts.push(p === 3 || p === 4 ? `${who} keeps the original stem (${G[sc].name} only happens in yo, tú, él and ellos)` : `the stem changes ${G[sc].name}`);
+    parts.push(`${who} + -${v.g} → -${END[v.g][p]}`);
+  }
+  if (v.refl) parts.push(`with ${RP[p]} before it`);
+  return cap(v.inf) + ': ' + parts.join('; ') + '.';
+};
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+// the "what happens next" line under the feedback
+function nextLine(r, sure, drill) {
+  if (!r) return '';
+  const base = drill ? 'Counts as drilled. A mixed round will make it known' : 'Counts toward known';
+  switch (r.k) {
+    case 'recok': return "Next time you'll be asked to say it in Spanish.";
+    case 'ok': case 'typo': return sure ? base + '.' : base + ", with extra practice since you weren't sure.";
+    case 'accent': return base + ', with extra practice for the accent.';
+    case 'art': case 'noart': return base + ', with extra practice for the article.';
+    default: return "We'll try this again in a few cards, and again next time you practise.";
+  }
+}
+// retype step: whenever the right answer wasn't produced, except a plain typo (recognition cards excluded)
+const needsRetype = r => !!r && !['ok','typo','recok','recno'].includes(r.k);
+const verdict = (r, head, good, warn) => !r ? '' : r.k === 'idk' || r.k === 'recno' ? head : (good && !warn ? '✓ ' : warn ? '≈ ' : '✗ ') + head;
+const SUBJ = [['yo'],['tu'],['el','ella','usted'],['nosotros','nosotras'],['vosotros','vosotras'],['ellos','ellas','ustedes']];
+function lev(a, b) {
+  const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
+    d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[m][n];
+}
+const changeStem = stem => { const i = Math.max(stem.lastIndexOf('e'), stem.lastIndexOf('o')); if (i < 0) return null; return stem.slice(0, i) + (stem[i] === 'e' ? 'ie' : 'ue') + stem.slice(i + 1); };
+function diagnose(v, p, raw) {
+  let a = raw.trim().toLowerCase().replace(/[.!¡?¿,]/g, '').replace(/\s+/g, ' ');
+  if (!a) return null;
+  const want = v.forms[p], w = a.split(' ');
+  if (w.length >= 2) {
+    const pi = SUBJ.findIndex(s => s.includes(plain(w[0])));
+    if (pi > -1) { if (pi !== p) return { k:'person', a:w[0] }; a = w.slice(1).join(' '); }
+  }
+  if (a === want) return { k:'ok' };
+  if (plain(a) === plain(want)) return { k:'accent' };
+  // two patterns mixed: a yo-go verb that also changes its stem (tener → "tiengo")
+  if (p === 0 && v.groups.includes('go') && v.groups.some(x => ['eie','oue','ei'].includes(x))) {
+    const pr = v.refl ? RP[0] + ' ' : '', yo = v.forms[0].slice(pr.length), cs = changeStem(yo.slice(0, -2));
+    if (cs && plain(a) === plain(pr + cs + 'go')) return { k:'mixed' };
+  }
+  const pre = v.refl ? RP[p] + ' ' : '';
+  if (v.refl && plain(a) === plain(want.slice(pre.length))) return { k:'pron' };
+  const op = v.forms.findIndex((f, i) => i !== p && plain(f) === plain(a));
+  if (op > -1) return { k:'other', op };
+  if (v.irregular && plain(a) === plain(v.reg[p])) return { k:'regtrap' };
+  const changes = v.groups.some(x => ['eie','oue','ei'].includes(x));
+  if (changes && (p === 3 || p === 4)) {
+    const tu = v.forms[1].slice(pre.length ? RP[1].length + 1 : 0);
+    const boot = pre + tu.slice(0, -END[v.g][1].length) + END[v.g][p];
+    if (plain(a) === plain(boot)) return { k:'boot' };
+  }
+  if (!v.irregular) { const cs = changeStem(v.stem); if (cs && plain(a) === plain(pre + cs + END[v.g][p])) return { k:'regchange', cs }; }
+  for (const g2 of ['ar','er','ir']) if (g2 !== v.g && plain(a) === plain(pre + v.stem + END[g2][p])) return { k:'ending', g2 };
+  if (lev(plain(a), plain(want)) === 1) return { k:'typo', a };
+  return { k:'wrong' };
+}
+const ALMOST = ['accent','typo','art','noart'];
+const GOOD = ['ok','recok'].concat(ALMOST);
+// nouns (sample from units 1–4 of the content sheet): article, word, English, note, category
+const NOUN_ROWS = [
+  ['la','cocina','the kitchen','','home'], ['el','salón','the living room','','home'], ['el','dormitorio','the bedroom','','home'],
+  ['el','cuarto de baño','the bathroom','','home'], ['la','habitación','the room; the bedroom','','home'],
+  ['el','sofá','the sofa','Masculine although it ends in -a.','furniture'], ['el','fregadero','the kitchen sink','','kitchen'],
+  ['el','microondas','the microwave','Same form in the plural: los microondas.','kitchen'], ['la','nevera','the fridge','','kitchen'],
+  ['el','frigorífico','the fridge','','kitchen'], ['la','estantería','the bookcase','','furniture'], ['el','espejo','the mirror','','bathroom'],
+  ['la','toalla','the towel','','bathroom'], ['el','mapa','the map','Masculine although it ends in -a.','classroom'],
+  ['las','gafas','the glasses','Plural only.','things'], ['la','llave','the key','','things'], ['el','paraguas','the umbrella','Same form in the plural.','things'],
+  ['la','leche','the milk','','breakfast'], ['el','café','the coffee','','breakfast'], ['el','té','the tea','','breakfast'],
+  ['el/la','estudiante','the student','Same form for both: el estudiante, la estudiante.','profession'], ['el','abuelo','the grandfather','','family'],
+  ['la','abuela','the grandmother','','family'], ['el','tío','the uncle','','family'], ['el','primo','the cousin (m)','','family'], ['el','marido','the husband','','family'], ['el','esposo','the husband, the spouse','','family']
+];
+const NOUNS = NOUN_ROWS.map(([art, word, en, note, cat]) => ({ art, word, en, note, cat }));
+const NN = Object.fromEntries(NOUNS.map(n => [n.word, n]));
+const CATS = [...new Set(NOUNS.map(n => n.cat))];
+// Words that share an English meaning (split on ; or ,) are synonyms: either one is accepted.
+const meanings = n => n.en.split(/[;,]/).map(x => x.trim().toLowerCase().replace(/^the /, '')).filter(Boolean);
+const synonymsOf = n => NOUNS.filter(x => x !== n && meanings(x).some(m => meanings(n).includes(m)));
+const INDEF = { el:'un', la:'una', los:'unos', las:'unas' };
+const nounWant = n => (n.art === 'el/la' ? 'el/la' : n.art) + ' ' + n.word;
+const genderName = n => n.art === 'el/la' ? 'masculine or feminine' : ({ el:'masculine', la:'feminine', los:'masculine plural', las:'feminine plural' })[n.art];
+function diagnoseNoun(n, raw) {
+  const a = raw.trim().toLowerCase().replace(/[.!¡?¿,]/g, '').replace(/\s+/g, ' ');
+  if (!a) return null;
+  const t = a.split(' '), arts = ['el','la','los','las','un','una','unos','unas'];
+  const art = arts.includes(t[0]) ? t[0] : null, w = art ? t.slice(1).join(' ') : a;
+  if (!w) return null;
+  const check = (t, loose) => {
+    const okArts = t.art === 'el/la' ? ['el','la','un','una'] : [t.art, INDEF[t.art]];
+    const exact = w === t.word, accent = plain(w) === plain(t.word), typo = loose && lev(plain(w), plain(t.word)) === 1;
+    if (!(exact || accent || typo)) return null;
+    const syn = t !== n ? t : null;
+    if (!art) return { k:'noart', syn };
+    if (!okArts.includes(art)) return { k:'art', a:art, syn };
+    return exact ? { k:'ok', syn } : accent ? { k:'accent', syn } : { k:'typo', a: raw.trim(), syn };
+  };
+  const syns = synonymsOf(n);
+  const hit = check(n, false) || syns.map(t => check(t, false)).find(Boolean) || check(n, true) || syns.map(t => check(t, true)).find(Boolean);
+  if (hit) return hit;
+  const m = NOUNS.find(x => x !== n && plain(x.word) === plain(w));
+  if (m) return { k:'othernoun', m };
+  return { k:'wrong' };
+}
+const TODAY = [ {inf:'volver',p:3,k:'Review'}, {noun:'cocina',dir:'prod',k:'Review'}, {inf:'tener',p:0,k:'Review'}, {noun:'sofá',dir:'prod',k:'Review'},
+  {noun:'fregadero',dir:'rec',k:'New word'}, {inf:'comer',p:0,k:'Review'}, {noun:'gafas',dir:'prod',k:'Review'}, {inf:'acostarse',p:2,k:'Review'},
+  {noun:'mapa',dir:'prod',k:'Review'}, {inf:'vestirse',p:0,k:'New form'} ];
+const RECENT = [
+  { title:'Reflexive verbs', verbs:['levantarse','ducharse','lavarse','afeitarse'], color:'#0E6B73', learned:2 },
+  { title:'Reflexive + stem change', verbs:['acostarse','despertarse','sentarse','vestirse'], color:'#0E6B73', learned:0 },
+  { title:'Stem-changers: e → ie, o → ue', verbs:['empezar','volver'], color:VIOLET, learned:1 },
+  { title:'ir (fully irregular) and salir (yo-go)', verbs:['ir','salir'], color:VIOLET, learned:1 }
+];
+const WEEK = [12, 0, 8, 4, 0, 14, 0];
+const WEEK_DONE = [true, false, true, false, false, true, false];
+const ORDER_P = [0, 1, 2, 3, 5, 4, 0, 2];
+const FR = { ar:[.62,.2], er:[.5,.25], ir:[.55,.2], eie:[.15,.45], oue:[.2,.35], ei:[0,.3], go:[.4,.3], yo:[.5,.2], irr:[.7,.2], refl:[.1,.45] };
+const status = (inf, p) => { const h = (inf.length * 7 + p * 3) % 5; return h < 2 ? 'known' : h < 4 ? 'in group' : 'new'; };
+// Speech: use a real Spanish voice, never the default (often English) one.
+const VOICE = { onChange: null, loaded: false, failed: false };
+function spanishVoice() {
+  const all = (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
+  const es = all.filter(v => /^es([-_]|$)/i.test(v.lang));
+  const rank = v => (/^es[-_]ES$/i.test(v.lang) ? 0 : 2) + (/google|natural|online|neural|premium|enhanced/i.test(v.name) ? 0 : 1);
+  return es.sort((a, b) => rank(a) - rank(b))[0] || null;
+}
+function probeVoices() {
+  try {
+    const s = window.speechSynthesis; if (!s) { VOICE.loaded = true; return; }
+    const done = () => { if (VOICE.loaded) return; VOICE.loaded = true; if (VOICE.onChange) VOICE.onChange(); };
+    if (s.getVoices().length) return done();
+    s.addEventListener('voiceschanged', done, { once: true }); setTimeout(done, 1500);
+  } catch (e) { VOICE.loaded = true; }
+}
+// why audio can't play here (null = it can)
+function audioIssue() {
+  try {
+    const s = window.speechSynthesis; if (!s) return 'viewer';
+    if (!s.getVoices().length) return VOICE.loaded ? 'viewer' : null;
+    const v = spanishVoice(), phone = /Android|iPhone|iPad/i.test(navigator.userAgent || '');
+    if (!v) return phone ? 'phone' : 'computer';
+    if (!v.localService && navigator.onLine === false) return 'offline';
+    if (VOICE.failed) return 'failed';
+    return null;
+  } catch (e) { return 'viewer'; }
+}
+const AUDIO_MSG = {
+  viewer: "Audio doesn't work in this viewer. Open in Chrome.",
+  phone: "Add Spanish in your phone's Settings → Text-to-speech.",
+  computer: 'No Spanish voice on this computer. Open in Chrome.',
+  offline: 'Spanish audio needs the internet here. Check your connection.',
+  failed: "Couldn't play the audio. Try again."
+};
+const say = (t, rate) => { try {
+  if (audioIssue()) return;
+  const s = window.speechSynthesis, v = spanishVoice(); s.cancel();
+  (Array.isArray(t) ? t : [t]).forEach(x => {
+    const u = new SpeechSynthesisUtterance(x); u.voice = v; u.lang = v.lang; u.rate = rate || .9;
+    u.onerror = e => { if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; VOICE.failed = true; if (VOICE.onChange) VOICE.onChange(); };
+    s.speak(u);
+  });
+} catch (e) {} };
+const navCss = on => `height: 52px; border: 0; border-radius: 8px; background: ${on ? '#EAF0FA' : 'transparent'}; color: ${on ? '#14213A' : '#4A5670'}; font-size: 11.5px; font-weight: ${on ? 600 : 500}; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px`;
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    VOICE.onChange = () => this.setState({ audioTick: (this.state.audioTick || 0) + 1 });
+    probeVoices();
+    try { window.addEventListener('pointerdown', e => {
+      if (!this.state.tip) return;
+      if (e.target && e.target.closest && e.target.closest('[data-audio]')) return;
+      this.setState({ tip: null });
+    }, true); } catch (e) {}
+    // with focus off the answer box, Enter on the feedback still moves on
+    try { window.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || this.state.screen !== 'session') return;
+      const t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'BUTTON' || t === 'TEXTAREA') return;
+      const c = this.card(), rec = c && c.noun && c.dir === 'rec';
+      if (rec && this.state.phase === 'ask') { e.preventDefault(); this.setState({ phase:'reveal' }); return; }  // Enter shows the meaning
+      if (this.state.phase !== 'fb') return;
+      e.preventDefault(); this.next();
+    }); } catch (e) {}
+    this.state = { tab:'today', screen:'home', run:null, idx:0, answer:'', phase:'ask', res:null, conf:true, fix:'', fixed:false, sel:Object.fromEntries(GROUPS.map(g => [g.id, true])), ptab:'verbs', name:'Keren', page:45, wsel:Object.fromEntries(CATS.map(c => [c, true])), verb:'tener', right:0, wrong:0 };
+  }
+  insertKey(ch, target, onFix) {
+    const s = this.state, fixMode = target === 'fix', id = fixMode ? 'fix' : 'ans';
+    if (fixMode ? s.fixed : s.phase !== 'ask') return;
+    const cur = fixMode ? s.fix : s.answer, el = document.getElementById(id);
+    let a = cur.length, b = cur.length;
+    if (el && el.value === cur && typeof el.selectionStart === 'number') { a = el.selectionStart; b = el.selectionEnd; }
+    const val = cur.slice(0, a) + ch + cur.slice(b);
+    if (fixMode) onFix(val); else this.setState({ answer: val });
+    const put = () => { const e = document.getElementById(id); if (e) { e.focus(); try { e.setSelectionRange(a + 1, a + 1); } catch (x) {} } };
+    requestAnimationFrame(() => requestAnimationFrame(put));
+  }
+  reset(extra) { return Object.assign({ tip:null, idx:0, answer:'', phase:'ask', res:null, conf:true, fix:'', fixed:false, showAll:false, right:0, wrong:0 }, extra); }
+  startMix() { this.setState(this.reset({ screen:'session', run:{ mode:'mix', label:'Mixed session', cards:TODAY } })); }
+  startWords(cats) {
+    const list = NOUNS.filter(n => cats.includes(n.cat));
+    if (!list.length) return;
+    const pool = list.map((n, i) => ({ n, r: (i * 7 + 3) % list.length })).sort((a, b) => a.r - b.r).map(x => x.n).slice(0, 10);
+    const cards = pool.map((n, i) => ({ noun: n.word, dir: i % 3 === 2 ? 'rec' : 'prod', k: 'Review' }));
+    const label = cats.length === CATS.length ? 'Words · all topics' : (cats.length > 2 ? `Words · ${cats.length} topics` : 'Words · ' + cats.map(cap).join(', '));
+    this.setState(this.reset({ screen:'session', run:{ mode:'words', label, cards } }));
+  }
+  startGroup(ids) {
+    const list = VERBS.filter(v => ids.some(id => inGroup(v, id)));
+    if (!list.length) return;
+    const mixed = ids.length > 1;
+    const cards = ORDER_P.map((p, i) => ({ inf:list[(mixed ? i * 7 + 3 : i) % list.length].inf, p, k: '' }));
+    const label = mixed ? (ids.length === GROUPS.length ? 'Mixed round · all groups' : `Mixed round · ${ids.length} groups`) : 'Drill · ' + G[ids[0]].name;
+    this.setState(this.reset({ screen:'session', run:{ mode: mixed ? 'mix' : 'group', label, cards } }));
+  }
+  startVerbs(list, title) {
+    const cards = ORDER_P.map((p, i) => ({ inf:list[i % list.length], p, k:'' }));
+    this.setState(this.reset({ screen:'session', run:{ mode:'group', label:'Drill · ' + title, cards } }));
+  }
+  card() { const r = this.state.run; return r ? r.cards[this.state.idx] : null; }
+  submit(conf) {
+    const s = this.state; if (s.phase !== 'ask') return;
+    const c = this.card();
+    if (c.noun && c.dir === 'rec') return;
+    const r = c.noun ? diagnoseNoun(NN[c.noun], s.answer) : diagnose(V[c.inf], c.p, s.answer); if (!r) return;
+    const good = GOOD.includes(r.k);
+    this.setState({ phase:'fb', res:r, conf, right:s.right + (good ? 1 : 0), wrong:s.wrong + (good ? 0 : 1) });
+    this.afterCheck(needsRetype(r) && !(c.noun && c.dir === 'rec'));
+    if (good) say(c.noun ? nounWant(NN[c.noun]).replace('el/la ', 'el ') : V[c.inf].forms[c.p]);
+  }
+  afterCheck(wantFix) {
+    const go = () => { try {
+      const fix = wantFix && document.getElementById('fix');
+      if (fix) fix.focus(); else if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    } catch (e) {} };
+    requestAnimationFrame(() => requestAnimationFrame(go));
+  }
+  rate(knew) {
+    const s = this.state;
+    this.setState({ tip:null, phase:'fb', res:{ k: knew ? 'recok' : 'recno' }, conf:false, right:s.right + (knew ? 1 : 0), wrong:s.wrong + (knew ? 0 : 1) });
+  }
+  next() {
+    const s = this.state; if (s.phase !== 'fb') return;
+    const bad = !GOOD.includes(s.res.k);
+    if (needsRetype(s.res) && !(s.run.cards[s.idx].noun && s.run.cards[s.idx].dir === 'rec') && !s.fixed) return;
+    if (s.idx + 1 >= s.run.cards.length) { this.setState({ screen:'done' }); return; }
+    this.setState({ idx:s.idx + 1, answer:'', phase:'ask', res:null, fix:'', fixed:false, showAll:false, tip:null });
+    // the next card's answer box is ready for typing straight away
+    requestAnimationFrame(() => requestAnimationFrame(() => { try { const el = document.getElementById('ans'); if (el) el.focus(); } catch (e) {} }));
+  }
+  renderVals() {
+    const s = this.state, run = s.run;
+    const go = (tab, screen) => () => this.setState({ tab, screen });
+    const vals = {
+      hasKeyboard: (() => { try { return window.matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) { return false; } })(),
+      name: s.name || 'My', page: s.page, isMe: s.screen === 'me',
+      openMe: () => this.setState({ screen:'me', draft:{ name: s.name, page: s.page } }),
+      cancelMe: () => this.setState({ screen:'home', tab:'today', draft:null }),
+      saveMe: () => { const d = this.state.draft; this.setState({ screen:'home', tab:'today', name: d.name.trim() || s.name, page: d.page, draft:null }); },
+      draftName: s.draft ? s.draft.name : '', draftPage: s.draft ? s.draft.page : '',
+      onName: e => this.setState({ draft: Object.assign({}, this.state.draft, { name: e.target.value }) }),
+      onPage: e => { const n = parseInt(e.target.value, 10); if (n > 0 && n <= 140) this.setState({ draft: Object.assign({}, this.state.draft, { page: n }) }); },
+      pageDown: () => { const d = this.state.draft; this.setState({ draft: Object.assign({}, d, { page: Math.max(1, d.page - 1) }) }); },
+      pageUp: () => { const d = this.state.draft; this.setState({ draft: Object.assign({}, d, { page: Math.min(140, d.page + 1) }) }); },
+      ...(() => {
+        const issue = audioIssue();
+        const tapped = key => () => {
+          if (!issue) return (vals.play || (() => {}))();
+          if (issue === 'failed') { VOICE.failed = false; }
+          this.setState({ tip: this.state.tip === key ? null : key });
+        };
+        return {
+          audioOk: !issue, audioOff: !!issue, audioMsg: issue ? AUDIO_MSG[issue] : '',
+          soundLabel: issue ? 'Audio unavailable: tap to see why' : 'Play',
+          soundBorder: issue ? '#D3DBE5' : '#C9D2DD',
+          onSoundA: tapped('A'), onSoundB: tapped('B'),
+          showTipA: !!issue && s.tip === 'A', showTipB: !!issue && s.tip === 'B',
+          tipOpenA: s.tip === 'A' ? 'true' : 'false', tipOpenB: s.tip === 'B' ? 'true' : 'false'
+        };
+      })(),
+      isHome: s.screen === 'home', isSession: s.screen === 'session', isDone: s.screen === 'done',
+      isPractice: s.screen === 'practice', isVerbs: s.screen === 'verbs', isVerb: s.screen === 'verb', isProgress: s.screen === 'progress',
+      inSession: s.screen === 'session',
+      showNav: s.screen !== 'session',
+      practiceBar: s.screen === 'practice',
+      tabToday: go('today','home'), tabPractice: go('practice','practice'), tabVerbs: go('verbs','verbs'), tabProgress: go('progress','progress'),
+      navToday: navCss(s.tab === 'today'), navPractice: navCss(s.tab === 'practice'), navVerbs: navCss(s.tab === 'verbs'), navProgress: navCss(s.tab === 'progress'),
+      curToday: s.tab === 'today' ? 'page' : 'false', curPractice: s.tab === 'practice' ? 'page' : 'false', curVerbs: s.tab === 'verbs' ? 'page' : 'false', curProgress: s.tab === 'progress' ? 'page' : 'false',
+      startMix: () => this.startMix(),
+      goHome: () => this.setState({ tab:'today', screen:'home', run:null }),
+      closeRun: () => this.setState({ screen: s.tab === 'practice' ? 'practice' : s.tab === 'verbs' ? 'verb' : 'home', run:null }),
+      goRefl: () => this.setState({ tab:'practice', screen:'practice', sel:{ refl:true } }),
+      knownLine: Math.round(TOTAL * 0.4) + ' / ' + TOTAL,
+      knownNum: Math.round(TOTAL * 0.4), knownTotal: TOTAL, wordsNum: 38, wordsTotal: 151,
+      groupOnlyLine: String(Math.round(TOTAL * 0.27)),
+      runLabel: run ? run.label : ''
+    };
+    // home: recently learned chunks and the rolling 7-day window (ending today)
+    vals.recent = RECENT.map(r => ({
+      title: r.title, verbs: r.verbs.join(', '),
+      progress: r.learned ? `Drilled ${r.learned} of ${r.verbs.length}` : 'Not drilled yet',
+      dotStyle: `width: 10px; height: 10px; border-radius: 99px; background: ${r.color}; flex: none`,
+      drill: () => this.startVerbs(r.verbs, r.title)
+    }));
+    const now = new Date(), maxW = Math.max(...WEEK, 1);
+    vals.week = WEEK.map((n, i) => {
+      const d = new Date(now); d.setDate(now.getDate() - (6 - i));
+      const isToday = i === 6, h = n ? Math.max(6, Math.round(n / maxW * 85)) : 4;
+      return {
+        n: n || '',
+        label: isToday ? 'Today' : d.toLocaleDateString('en-GB', { weekday:'short' }),
+        labelStyle: `font-size: 11px; color: ${isToday ? '#14213A' : '#4A5670'}; font-weight: ${isToday ? 600 : 400}`,
+        barStyle: `width: 100%; max-width: 28px; height: ${n ? h + '%' : '4px'}; flex: none; border-radius: 5px; box-sizing: border-box; ` +
+          (n ? `background: #1F5FBF; opacity: ${WEEK_DONE[i] ? 1 : .4}` : (isToday ? 'border: 1.5px dashed #9AA6B8; height: 85%; background: transparent' : 'background: #E3E8EF'))
+      };
+    });
+    const practised = WEEK.filter(n => n > 0).length;
+    vals.weekLine = `Practised ${practised} of the last 7 days`;
+    // session card
+    const c = this.card();
+    if (c && run && c.noun) {
+      const n = NN[c.noun], r0 = s.res, want = nounWant((r0 && r0.syn) || n), r = r0, answered = s.phase === 'fb', prod = c.dir === 'prod';
+      const good = answered && GOOD.includes(r.k), warn = answered && ALMOST.includes(r.k);
+      const showFix = answered && prod && needsRetype(r);
+      let head = '', body = '', body2 = '';
+      const syns = synonymsOf(n), t = (r && r.syn) || n;
+      const others = [n].concat(syns).filter(x => x !== t).map(nounWant);
+      const alsoLine = others.length ? `Also right: ${others.join(', ')}.` : '';
+      if (answered) {
+        switch (r.k) {
+          case 'ok': head = 'Correct'; body = [alsoLine, t.note].filter(Boolean).join(' '); break;
+          case 'accent': head = 'Almost — mind the accent'; body = `It's ${nounWant(t)}. ${t.note}`; break;
+          case 'typo': head = 'Looks like a typo'; body = `You typed “${r.a}”.`; break;
+          case 'noart': head = 'Add the article'; body = `Nouns are learned with el or la. ${cap(t.word)} is ${genderName(t)}. ${t.note}`; break;
+          case 'art': head = 'Right word, wrong article'; body = `${cap(t.word)} is ${genderName(t)}, so it takes ${t.art}. ${t.note}`; break;
+          case 'othernoun': head = "That's a different word"; body = `${nounWant(r.m)} means “${r.m.en.replace(/^the /, '')}”.`; break;
+          case 'recok': head = 'Good'; body = ''; break;
+          case 'recno': head = "Let's learn this one"; body = ''; break;
+          case 'idk': head = "Let's learn this one"; body = n.note; break;
+          default: head = 'Not quite'; body = n.note;
+        }
+      }
+      const countNote = nextLine(r, s.conf, false);
+      const fbColors = answered && r.k === 'idk' ? ['#EAF0FA','#1F5FBF','#174A95'] : answered && !good ? ['#FBE7E4','#C0392B','#9B2C20'] : warn ? ['#FFF3D6','#8F5A00','#6E4500'] : ['#DDF2E8','#16704A','#11573A'];
+      const keyTarget = showFix ? 'fix' : 'answer';
+      Object.assign(vals, {
+        isVerbCard: false, isNounProd: prod, isNounRec: !prod, isTyping: prod,
+        askingTyped: prod && s.phase === 'ask', recAsk: !prod && s.phase === 'ask', recReveal: !prod && s.phase === 'reveal',
+        reveal: () => this.setState({ phase:'reveal' }), knewIt: () => this.rate(true), didntKnow: () => this.rate(false),
+        nounEnPrompt: n.en, nounHint: syns.length ? `You've learned ${syns.length + 1} words for this. Either one counts. Type it with el or la.` : 'Type it in Spanish, with el or la.', nounEn: n.en, nounNote: n.note || ' ',
+        counter: `${s.idx + 1} / ${run.cards.length}`,
+        pbarStyle: `height: 100%; width: ${Math.round(s.idx / run.cards.length * 100)}%; background: #1F5FBF; border-radius: 99px`,
+        cardKind: c.k, chipLabel: n.cat, chipStyle: `font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; border: 1px solid #4A5670; color: #4A5670; white-space: nowrap`,
+        want, answer: s.answer, locked: answered, answered, placeholder: 'el / la …',
+        onType: e => { if (s.phase === 'ask') this.setState({ answer: e.target.value }); },
+        onKey: e => { if (e.key !== 'Enter') return; e.preventDefault(); if (this.state.phase === 'ask') this.submit(!e.shiftKey); else this.next(); },
+        sure: () => this.submit(true), unsure: () => this.submit(false),
+        idk: () => { this.setState({ phase:'fb', res:{ k:'idk' }, conf:false, wrong:s.wrong + 1 }); this.afterCheck(true); },
+        fbHead: verdict(r, head, good, warn), fbBody: body, fbBody2: body2, fbHasBody2: !!body2, fbHasBody: !!body, countNote,
+        fbStyle: `display: flex; flex-direction: column; gap: 6px; padding: 10px 16px 14px; border-radius: 10px; border: 1px solid ${fbColors[1]}; background: ${fbColors[0]}`,
+        fbHeadStyle: `font-size: 13px; font-weight: 600; color: ${fbColors[2]}`,
+        showFix, fixSure: showFix && s.conf && !good, fixGentle: showFix && !good && !s.conf, fixAlmost: showFix && good, fix: s.fix, fixed: s.fixed, fixTyping: showFix, showAll: false,
+        onFix: e => { const val = e.target.value, d = diagnoseNoun(n, val); this.setState({ fix: val, fixed: !!d && (d.k === 'ok' || d.k === 'accent') }); },
+        blocked: showFix && !s.fixed,
+        next: () => this.next(),
+        play: () => say(want.replace('el/la ', 'el ')),
+        keys: ['á','é','í','ó','ú','ñ'].map(ch => ({ c: ch, hold: e => e.preventDefault(), add: () => this.insertKey(ch, keyTarget, val => vals.onFix({ target: { value: val } })) }))
+      });
+    } else if (c && run) {
+      const v = V[c.inf], want = v.forms[c.p], r = s.res, answered = s.phase === 'fb';
+      const good = answered && GOOD.includes(r.k), warn = answered && (r.k === 'accent' || r.k === 'typo');
+      const showFix = answered && needsRetype(r);
+      let head = '', body = '', body2 = '';
+      if (answered) {
+        switch (r.k) {
+          case 'ok': head = 'Correct'; body = ''; break;
+          case 'accent': head = 'Almost — mind the accent'; body = 'Same word, written with an accent.'; break;
+          case 'typo': head = 'Looks like a typo'; body = `You typed “${r.a}”.`; break;
+          case 'person': head = 'Different person'; body = `That's the right form for ${PS[c.p].split(' ')[0]}.`; body2 = `You started with “${r.a}”, which is a different person.`; break;
+          case 'other': head = 'Right verb, wrong person'; body = `That's the right form for ${PS[c.p].split(' ')[0]}.`; body2 = `What you typed is the ${PS[r.op].split(' ')[0]} form.`; break;
+          case 'regtrap': head = 'That would follow the rule — but not here'; body = ruleFor(v, c.p); break;
+          case 'boot': head = 'Outside the boot'; body = `Nosotros and vosotros keep the original stem (${v.forms[3]}, ${v.forms[4]}). The change is only in ${v.forms[1]}, ${v.forms[2]}, ${v.forms[5]}` + (v.groups.includes('go') ? '.' : ` and ${v.forms[0]}.`); break;
+          case 'mixed': { const sc = v.groups.find(x => ['eie','oue','ei'].includes(x)); head = 'Two patterns mixed up'; body = `${cap(v.inf)} has two patterns. Yo is yo-go, with no stem change: ${v.forms[0]}. The ${G[sc].name} change is only in ${v.forms[1]}, ${v.forms[2]}, ${v.forms[5]}.`; break; }
+          case 'regchange': head = "This one doesn't change"; body = `${cap(v.inf)} is a regular -${v.g} verb: the stem stays ${v.stem}-.`; break;
+          case 'ending': head = 'Endings from the wrong group'; body = `Those are -${r.g2} endings; ${v.inf} is an -${v.g} verb.`; break;
+          case 'pron': head = "Don't forget the pronoun"; body = `Reflexive verbs need ${RP[c.p]} before the form.`; break;
+          case 'idk': head = "Let's learn this one"; body = ruleFor(v, c.p); break;
+          default: head = 'Not quite'; body = ruleFor(v, c.p);
+        }
+      }
+      const countNote = nextLine(r, s.conf, run.mode === 'group');
+      const fbColors = r && r.k === 'idk' ? ['#EAF0FA','#1F5FBF','#174A95'] : good ? (warn ? ['#FFF3D6','#8F5A00','#6E4500'] : ['#DDF2E8','#16704A','#11573A']) : ['#FBE7E4','#C0392B','#9B2C20'];
+      const keyTarget = showFix ? 'fix' : 'answer';
+      Object.assign(vals, {
+        counter: `${s.idx + 1} / ${run.cards.length}`,
+        pbarStyle: `height: 100%; width: ${Math.round(s.idx / run.cards.length * 100)}%; background: #1F5FBF; border-radius: 99px`,
+        cardKind: c.k || '', chipLabel: answered ? chipText(v) : '', chipStyle: answered ? chipCss(v) : 'display: none',
+        who: PS[c.p], inf: v.inf, meaning: v.en, want,
+        answer: s.answer, locked: answered,
+        isVerbCard: true, isNounProd: false, isNounRec: false, isTyping: true, askingTyped: !answered, recAsk: false, recReveal: false,
+        placeholder: 'Type the form…', answered,
+        onType: e => { if (s.phase === 'ask') this.setState({ answer: e.target.value }); },
+        onKey: e => { if (e.key !== 'Enter') return; e.preventDefault(); if (this.state.phase === 'ask') this.submit(!e.shiftKey); else this.next(); },
+        sure: () => this.submit(true), unsure: () => this.submit(false),
+        idk: () => { this.setState({ phase:'fb', res:{ k:'idk' }, conf:false, wrong:s.wrong + 1 }); this.afterCheck(true); },
+        fbHead: verdict(r, head, good, warn), fbBody: body, fbBody2: body2, fbHasBody2: !!body2, fbHasBody: !!body, countNote,
+        fbStyle: `display: flex; flex-direction: column; gap: 6px; padding: 10px 16px 14px; border-radius: 10px; border: 1px solid ${fbColors[1]}; background: ${fbColors[0]}`,
+        fbHeadStyle: `font-size: 13px; font-weight: 600; color: ${fbColors[2]}`,
+        showFix, fixSure: showFix && s.conf && !good, fixGentle: showFix && !good && !s.conf, fixAlmost: showFix && good, fix: s.fix, fixed: s.fixed, fixTyping: showFix,
+        showAll: !!s.showAll, allExpanded: s.showAll ? 'true' : 'false',
+        allLabel: s.showAll ? 'Hide forms' : 'See all forms of ' + v.inf,
+        toggleAll: () => this.setState({ showAll: !s.showAll }),
+        allRows: v.forms.map((f, i) => ({
+          person: PS[i], form: f,
+          rowStyle: `display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 14px; border-bottom: 1px solid #E6EBF1; background: ${i === c.p ? '#EAF0FA' : '#FFFFFF'}`,
+          formStyle: `flex: 1; font-size: 15px; font-weight: 600; color: ${f !== v.reg[i] ? VIOLET : '#14213A'}`
+        })),
+        onFix: e => { const val = e.target.value; this.setState({ fix: val, fixed: plain(val.replace(/[.!¡?¿,]/g, '')) === plain(want) }); },
+        blocked: showFix && !s.fixed,
+        next: () => this.next(),
+        play: () => say(want),
+        keys: ['á','é','í','ó','ú','ñ'].map(ch => ({ c: ch, hold: e => e.preventDefault(), add: () => this.insertKey(ch, keyTarget, val => vals.onFix({ target: { value: val } })) }))
+      });
+    }
+    // done
+    if (run) {
+      const tot = s.right + s.wrong;
+      Object.assign(vals, {
+        rightLine: `${s.right} / ${tot}`, wrongLine: String(s.wrong),
+        doneNote: run.mode === 'group'
+          ? 'These count as drilled. They become known once you get them right in a mixed round, where nothing tells you which group a verb belongs to.'
+          : 'What you got right moved further out in the schedule. What you missed comes back sooner, and mistakes you were sure about come back first.'
+      });
+    }
+    // practice
+    const rowCss = on => ({
+      rowStyle: `width: 100%; min-height: 60px; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; border: ${on ? '2px solid #14213A' : '1px solid #D3DBE5'}; background: #FFFFFF; cursor: pointer`,
+      boxStyle: `width: 24px; height: 24px; flex: none; border-radius: 5px; display: grid; place-items: center; font-size: 15px; font-weight: 700; color: #FFFFFF; background: ${on ? '#14213A' : '#FFFFFF'}; border: ${on ? '0' : '1.5px solid #9AA6B8'}`,
+      pressed: on ? 'true' : 'false', check: on ? '✓' : ''
+    });
+    const tabCss = on => `height: 40px; border: 0; border-radius: 6px; background: ${on ? '#FFFFFF' : 'transparent'}; font-size: 14px; font-weight: ${on ? 600 : 500}; color: ${on ? '#14213A' : '#4A5670'}; cursor: pointer`;
+    const wordsTab = s.ptab === 'words';
+    Object.assign(vals, {
+      verbTabSel: wordsTab ? 'false' : 'true', wordTabSel: wordsTab ? 'true' : 'false',
+      verbTabStyle: tabCss(!wordsTab), wordTabStyle: tabCss(wordsTab),
+      toVerbTab: () => this.setState({ ptab:'verbs' }), toWordTab: () => this.setState({ ptab:'words' })
+    });
+    if (!wordsTab) {
+      const sel = s.sel, ids = GROUPS.map(g => g.id).filter(k => sel[k]), all = ids.length === GROUPS.length;
+      vals.pickIntro = 'One group is a drill: good for learning a pattern. Two or more make a mixed round, which is what turns forms into known.';
+      vals.pickCount = `${ids.length} of ${GROUPS.length} groups selected`;
+      vals.allBtnLabel = all ? 'Clear all' : 'Select all';
+      vals.onAllBtn = () => this.setState({ sel: Object.fromEntries(GROUPS.map(g => [g.id, !all])) });
+      vals.pickRows = GROUPS.map(g => {
+        const list = VERBS.filter(v => inGroup(v, g.id)), on = !!sel[g.id];
+        return Object.assign({ name: g.name, count: list.length + (list.length === 1 ? ' verb' : ' verbs'), examples: list.map(v => v.inf).join(', '),
+          toggle: () => this.setState({ sel: Object.assign({}, sel, { [g.id]: !on }) }) }, rowCss(on));
+      });
+      vals.noSel = !ids.length;
+      vals.drillLabel = !ids.length ? 'Pick a group' : ids.length === 1 ? 'Start · drill: ' + G[ids[0]].name : all ? 'Start · mixed, all groups' : `Start · mixed, ${ids.length} groups`;
+      vals.startGroup = () => this.startGroup(ids);
+    } else {
+      const wsel = s.wsel, cats = CATS.filter(c => wsel[c]), all = cats.length === CATS.length;
+      vals.pickIntro = 'Review words by topic. Cards ask both ways: English to Spanish (type it with el or la), and Spanish to English.';
+      vals.pickCount = `${cats.length} of ${CATS.length} topics selected`;
+      vals.allBtnLabel = all ? 'Clear all' : 'Select all';
+      vals.onAllBtn = () => this.setState({ wsel: Object.fromEntries(CATS.map(c => [c, !all])) });
+      vals.pickRows = CATS.map(c => {
+        const list = NOUNS.filter(n => n.cat === c), on = !!wsel[c];
+        return Object.assign({ name: cap(c), count: list.length + (list.length === 1 ? ' word' : ' words'), examples: list.map(n => n.word).join(', '),
+          toggle: () => this.setState({ wsel: Object.assign({}, wsel, { [c]: !on }) }) }, rowCss(on));
+      });
+      vals.noSel = !cats.length;
+      vals.drillLabel = !cats.length ? 'Pick a topic' : all ? 'Start · all topics' : cats.length === 1 ? 'Start · ' + cap(cats[0]) : `Start · ${cats.length} topics`;
+      vals.startGroup = () => this.startWords(cats);
+    }
+    // verbs
+    vals.verbSections = GROUPS.map(g => ({
+      name: g.name, dotStyle: `width: 10px; height: 10px; border-radius: 99px; background: ${g.color}`,
+      verbs: VERBS.filter(v => mainGroup(v).id === g.id || (g.id === 'refl' && v.refl && v.groups.length === 1)).filter(v => !(g.id !== 'refl' && v.refl && v.groups.length === 1))
+        .map(v => ({ inf: v.inf, en: v.en, unit: 'U' + v.unit, open: () => this.setState({ verb: v.inf, screen:'verb', tab:'verbs' }) }))
+    })).filter(x => x.verbs.length);
+    const dv = V[s.verb];
+    Object.assign(vals, {
+      dInf: dv.inf, dEn: dv.en, dChip: chipText(dv), dChipStyle: chipCss(dv), dUnit: 'Learned in Unit ' + dv.unit,
+      dRows: dv.forms.map((f, i) => {
+        const odd = f !== dv.reg[i], st = status(dv.inf, i);
+        const stc = st === 'known' ? ['#DDF2E8','#11573A'] : st === 'in group' ? ['#E1EBFA','#174A95'] : ['#E3E8EF','#4A5670'];
+        return { person: PS[i], form: f,
+          formStyle: `flex: 1; font-size: 16px; font-weight: 600; color: ${odd ? VIOLET : '#14213A'}`,
+          status: st, statusStyle: `font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 99px; background: ${stc[0]}; color: ${stc[1]}; white-space: nowrap` };
+      }),
+      dNote: dv.irregular ? 'Violet forms break the regular pattern.' + (dv.groups.some(x => ['eie','oue','ei'].includes(x)) ? ' For stem-changers they form the “boot”: everything except nosotros and vosotros.' : '') : 'A regular verb: stem ' + dv.stem + '- plus the -' + dv.g + ' endings.',
+      backVerbs: () => this.setState({ screen:'verbs' }),
+      playAll: () => say(dv.forms.join(', '), .85),
+      drillThisLabel: 'Drill ' + chipText(dv).replace('Reflexive · ', 'reflexive ').toLowerCase(),
+      drillThis: () => this.startGroup(dv.groups.filter(x => x !== 'refl').length ? dv.groups.filter(x => x !== 'refl') : dv.groups)
+    });
+    // progress
+    vals.progRows = GROUPS.map(g => {
+      const n = VERBS.filter(v => inGroup(v, g.id)).length * 6, f = FR[g.id], k = Math.round(n * f[0]), gr = Math.round(n * f[1]);
+      return { name: g.name, nums: `${k} known · ${gr} in group · ${n}`,
+        knownStyle: `height: 100%; width: ${n ? k / n * 100 : 0}%; background: ${g.color}`,
+        groupStyle: `height: 100%; width: ${n ? gr / n * 100 : 0}%; background: ${g.color}; opacity: .35` };
+    });
+    const fc = [8, 6, 9, 4, 7, 3, 5];
+    vals.forecast = fc.map((n, i) => ({ n, d: i ? new Date(now.getTime() + i * 864e5).toLocaleDateString('en-GB', { weekday:'short' }) : 'Today', barStyle: `width: 100%; max-width: 30px; height: ${Math.round(n / 9 * 70)}px; border-radius: 5px 6px 0 0; background: ${i ? '#1F5FBF' : '#14213A'}` }));
+    return vals;
+  }
+}
+</script>
+</body>
+</html>
